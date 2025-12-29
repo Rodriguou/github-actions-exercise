@@ -1,0 +1,15 @@
+name: Issue Management
+on: issues
+jobs:
+  manage-issue:
+    runs-on: ubuntu-latest
+    steps:
+      # Output event details
+      - name: Output Issue Event Details
+        run: |
+          echo "Issue Event Details:"
+          echo "Action: ${{ github.event.action }}"
+          echo "Issue Number: ${{ github.event.issue.number }}"
+          echo "Issue Title: ${{ github.event.issue.title }}"
+          echo "Issue Body: ${{ github.event.issue.body }}"
+          echo "Issue Creator: ${{ github.event.issue.user.login }}"
